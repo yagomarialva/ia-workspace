@@ -1,0 +1,13 @@
+# Configuração de MCP Servers para OpenAI Codex CLI (~/.codex/config.toml)
+# Adicione estes blocos ao seu ~/.codex/config.toml no PC do trabalho.
+
+[mcp_servers.context-mode]
+command = "context-mode"
+args = ["server"]
+# Alternativa sem instalação global:
+# command = "npx"
+# args = ["-y", "context-mode", "server"]
+
+[mcp_servers.graphify]
+command = "graphify-mcp"
+args = []
