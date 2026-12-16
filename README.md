@@ -18,7 +18,11 @@ ia-workspace/
 │       ├── hooks.json          # Configuração de hook automático (Antigravity)
 │       └── hooks/
 │           └── no_done_while_red.py  # Bloqueia finalização se testes falharem
-├── skills/                     # 33 skills no padrão SKILL.md (compatível com Codex)
+├── skills/                     # 33 skills globais no padrão SKILL.md (compatível com Codex)
+├── local-projects/             # Agentes, skills e AGENTS.md locais de projetos específicos
+│   ├── nime/                   # 5 agentes + 7 skills (Ren'Py 8.x & Light Novel)
+│   ├── apps-ipad-mini/         # 2 skills (iOS legado & sincronização Homelab)
+│   └── canal-dark/             # 1 skill (roteiro, B-roll, narração e render TikTok 9:16)
 ├── mcp/
 │   └── mcp_config.antigravity.json   # Referência dos MCP servers instalados
 └── codex/
@@ -114,7 +118,34 @@ Todas as **33 skills** abaixo seguem o padrão aberto `SKILL.md` (frontmatter YA
 
 ---
 
-## 4. Plugins do Antigravity (Referência)
+## 4. Agentes e Skills Locais por Projeto (`local-projects/`)
+
+Além das configurações globais, foram encontrados **5 agentes** e **10 skills** instalados localmente dentro de 3 projetos em `/Volumes/320GB/Documents/Projects/`:
+
+### `local-projects/nime/` (Visual Novel Ren'Py 8.x + Light Novel)
+- **`AGENTS.md`**: Regras do projeto NIME, roteamento de subagentes e integração com `graphify` / `context-mode`.
+- **Agentes (`.agents/agents/`)**:
+  - `renpy-developer`: Correção de erros (`errors.txt`, `traceback.txt`), código Ren'Py 8.x / Python 3, screens, ATL, saves/rollback e tradução.
+  - `game-tester`: QA e análise de gameplay (fluxo de rotas, soft-locks, balanceamento, minigames, UI).
+  - `renpy-e2e-runner`: Automação E2E em janela real via `renpy.sh . test` e `game/e2e_tests.rpy`.
+  - `light-novel-creator`: Criação/adaptação de capítulos e cenas alinhados ao cânone de NIME.
+  - `light-novel-reviewer`: Revisão crítica em 3 passagens (Estrutura/Ritmo, Continuidade/Cânone, Show Don't Tell/Voz).
+- **Skills (`.agents/skills/`)**: `renpy-architecture-and-state`, `renpy-screens-and-atl`, `renpy-debug-and-l10n`, `renpy-game-testing`, `renpy-e2e-testing`, `light-novel-writing`, `light-novel-review`.
+
+### `local-projects/apps-ipad-mini/` (Apps iOS legados + Homelab)
+- **`AGENTS.md`**: Mapa de portas e integração dos apps iOS (Hestia, Minerva, Ares, CineVault, MrScrapper) com APIs do Homelab.
+- **Skills (`.agents/skills/`)**:
+  - `legacy-ios-build`: Build e instalação USB (`ideviceinstaller`) para iOS legado (iPad Mini).
+  - `homelab-frontend-sync`: Espelhamento de paleta, tipografia, ícones e formulários OpenAPI com os serviços do Homelab.
+
+### `local-projects/canal-dark/` (Canal Dark de Terror — TikTok 9:16)
+- **`AGENTS.md`**: Arquitetura obrigatória de 5 blocos (~1m40s), regras de narração feminina (`pt-BR-ThalitaMultilingualNeural`, `-14 LUFS`), coleta de B-roll no `mr-scrapper` e padrão de renderização `1080×1920`.
+- **Skill (`.agents/skills/`)**:
+  - `canal-dark-terror-tiktok`: Pipeline completo de roteiro, B-roll, TTS, renderização e descrição/hashtags de upload.
+
+---
+
+## 5. Plugins do Antigravity (Referência)
 
 Além dos itens versionados neste repo, o ambiente local também possui plugins instalados via Marketplace oficial/parceiros do Antigravity (não copiados para cá por serem específicos da plataforma Antigravity):
 
@@ -124,7 +155,7 @@ Além dos itens versionados neste repo, o ambiente local também possui plugins 
 
 ---
 
-## 5. Como Reutilizar no PC do Trabalho (OpenAI Codex)
+## 6. Como Reutilizar no PC do Trabalho (OpenAI Codex)
 
 O **Codex CLI** é compatível diretamente com `AGENTS.md`, com o padrão `SKILL.md` e com servidores MCP via TOML.
 
